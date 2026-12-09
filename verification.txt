@@ -1,0 +1,7 @@
+Periodic ring sizes and alphabets checked: 22
+Labeled spin configurations enumerated exactly: 9761
+Exact energy and wall-count buckets, including spin totals: 1222
+Block-transfer and renewal observables matched within 1e-10: 90
+Soft-cutoff parameter combinations checked: 1566
+Exact rational rounding steps checked: 1800
+All finite checks passed.

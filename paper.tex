@@ -1,0 +1,230 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{tikz}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\D}{\Delta_{q-1}}
+\newcommand{\mix}{\mathcal M}
+\hypersetup{pdftitle={Prescribing zero-temperature phase mixtures in one-dimensional spin chains},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Prescribing zero-temperature phase mixtures in one-dimensional spin chains\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+9 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+For every nonempty compact connected subset of the probability simplex on \(q\) symbols, we construct a Lipschitz potential on the one-dimensional full \(q\)-shift whose zero-temperature Gibbs limits consist exactly of the corresponding mixtures of the constant configurations. All these models have the same energy-minimizing measures. A word on \(q\) symbols specifies the run energies. At inverse temperature \(\beta\), the phase weights track its first \(\lfloor\log_2\beta\rfloor\) letter frequencies, with a uniform correction determined by the pressure. For computable potentials, the attainable limit sets on this simplex are precisely the nonempty connected \(\Pi^0_2\)-computable compact sets. Deciding nonconvergence is \(\Sigma^0_3\)-complete already for binary spins with a fixed Lipschitz bound.
+
+\section{Which phase mixtures can cooling select?}
+
+Consider three spin values. The constant configurations give the three vertices of a triangle, and a probability mixture gives a point in the triangle. Can the Gibbs states of a single chain accumulate on an entire circle inside this triangle, visiting every neighborhood of each point of the circle while eventually avoiding its center? We show that any prescribed continuum in the triangle can be obtained. Its coordinates are the probabilities of observing the three spin values at a site.
+
+Fix \(q\ge2\), \(A=\{0,\ldots,q-1\}\) and the full shift \(X=A^{\Z}\) with shift map \(\sigma\). Use the metric \(d(x,y)=2^{-\min\{|j|:x_j\ne y_j\}}\) for \(x\ne y\). For an energy \(H:X\to\mathbb R\), its pressure at inverse temperature \(\beta>0\) is
+\[
+ p_\beta=P(-\beta H)=\max_{\nu}\bigl(h(\nu)-\beta\textstyle\int H\,d\nu\bigr),
+\]
+where the maximum is over shift-invariant probabilities and \(h\) is entropy per site, in natural logarithms. A Lipschitz energy has a unique equilibrium Gibbs state \(\mu_\beta\) on this shift \cite{ch}. Limits of measures below are weak-* limits. Write \(\D\) for the probability simplex and \(\mix(v)=\sum_{i\in A}v_i\delta_{i^{\Z}}\). A continuum means a nonempty compact connected set, including a singleton.
+
+\begin{theorem}\label{t:realize}
+For every continuum \(K\subset\D\) there is a nonnegative energy \(H\) on \(X\) with Lipschitz constant at most \(3\) for which
+\[
+ \arg\min_{\nu}\int H\,d\nu=\mix(\D),\qquad
+ \Acc_{\beta\to\infty}\mu_\beta=\mix(K).
+\]
+The minimum is over shift-invariant probabilities. Conversely, whenever the Gibbs limits of a Lipschitz energy on \(X\) lie in \(\mix(\D)\), their weight vectors form a continuum.
+\end{theorem}
+
+Chazottes and Hochman constructed one-dimensional Lipschitz energies with divergent Gibbs states and described nonconvex accumulation behavior \cite{ch}. Coronel and Rivera-Letelier established sensitive dependence and simultaneous accumulation on prescribed ergodic isomorphism types \cite{cr}. Bissacot, Garibaldi and Thieullen obtained renewal series for binary double wells, including examples of divergence at zero barrier \cite{bgt}. Gayral, Sablik and Taati realized connected effective compact sets up to a computable affine homeomorphism in two-dimensional finite-range models and classified the decision problem of chaoticity \cite{gst}. Our construction uses a fixed one-dimensional alphabet, has exponentially decaying variations and realizes the prescribed set in the original spin coordinates. The interaction has unbounded range. Locally constant energies on a one-dimensional full shift always select a limit \cite{cgu}.
+
+Let \(s_1s_2\cdots\) be an infinite word on \(A\) in which every letter occurs infinitely often. Write \(N_i(k)=\#\{t\le k:s_t=i\}\). The symbol \([i]\) means the one-site cylinder \(x_0=i\). The function \(W\) is the positive inverse of \(z\mapsto ze^z\).
+
+\begin{theorem}\label{t:track}
+Each such word defines an energy with the minimizing measures in Theorem~\ref{t:realize}. Put \(k=\lfloor\log_2\beta\rfloor\). Uniformly over the word and \(2^k\le\beta<2^{k+1}\), as \(k\to\infty\),
+\begin{align}
+ p_\beta&=\frac{q}{k}W(k/q)\bigl(1+O_q(k^{-1})\bigr),\label{eq:pressure}\\
+ \mu_\beta([i])&=\frac{N_i(k)+p_\beta^{-1}}{k+q p_\beta^{-1}}+O_q(k^{-1}),\label{eq:weights}\\
+ \mu_\beta\{x_0\ne x_1\}&=\frac{q}{k+q p_\beta^{-1}}+O_q(k^{-2}).\label{eq:walls}
+\end{align}
+In particular the Gibbs limit set is the image under \(\mix\) of the accumulation set of the word's prefix frequency vectors.
+\end{theorem}
+
+The leading pressure and domain-wall density therefore agree across the family, even for chains with disjoint sets of limiting phase weights. The term \(p_\beta^{-1}\) in each coordinate is a mean excess run length. If \(N_i(k)/k\to v_i\), then \(\log k\,(\mu_\beta([i])-N_i(k)/k)\to 1/q-v_i\).
+
+\section{Run energies and the equilibrium process}
+
+Let \(t_i(n)\) be the position of the \(n\)-th occurrence of \(i\) in the word, with positions numbered from one. Set \(u_i(n)=2^{-t_i(n)}\) for \(n\ge1\) and \(u_i(\infty)=0\). Write \(s(i)=i+1\bmod q\) for cyclic succession, and let \(n(x)\) be the length of the run of \(x_0\) starting at coordinate zero and extending to the right. We use the energy
+\begin{equation}\label{eq:energy}
+ H(x)=\one_{\{x_{-1}\ne x_0\}}u_{x_0}(n(x))
+       +\one_{\{x_1\ne x_0,\ x_1\ne s(x_0)\}} .
+\end{equation}
+The first term is paid once at the start of a run. The second charges one unit for a transition that skips the cyclic successor. For \(q=2\) every change goes to the successor.
+
+Since \(t_i(n)\ge n\), agreement on \([-m,m]\), \(m\ge1\), determines both terms unless the run extends past \(m\). In that case the uncertainty is at most \(2^{-(m+1)}\). Also \(0\le H\le3/2\), which gives the claimed Lipschitz constant including distances \(1/2\) and \(1\). The constants have zero energy. Any invariant measure with positive mass on run starts sees a finite following run at almost every start, by recurrence. Its integral of \(H\) is strictly positive. An invariant measure with zero mass on starts is supported on constant configurations, by taking the countable union over all sites. This identifies the minimizing simplex.
+
+Fix \(\beta>0\). For \(p>0\) define
+\[
+ F_i(p)=\sum_{n\ge1}e^{-pn-\beta u_i(n)},\qquad
+ c_{ij}=\begin{cases}0&j=i,\\1&j=s(i),\\ e^{-\beta}&\text{otherwise},\end{cases}
+ \qquad B_{ij}(p)=F_i(p)c_{ij}.
+\]
+The nonnegative matrix \(B(p)\) is irreducible. Its spectral radius decreases continuously and strictly from infinity to zero. Indeed \(u_i(n)\to0\) gives \(F_i(p)\to\infty\) as \(p\downarrow0\), and increasing \(p\) by \(a>0\) multiplies every entry by at most \(e^{-a}\). There is a unique \(p>0\) with spectral radius one. Let \(v>0\) be a right eigenvector at that root. Define
+\begin{equation}\label{eq:renewal}
+ P_{ij}=F_i(p)c_{ij}v_j/v_i,\qquad
+ L_i(n)=e^{-pn-\beta u_i(n)}/F_i(p),\qquad E_i=\sum_n nL_i(n).
+\end{equation}
+The matrix \(P\) is stochastic. Its unique stationary probability is denoted by \(\alpha\).
+
+\begin{lemma}\label{l:induce}
+The root \(p\) equals \(p_\beta\). The probabilities of a symbol and of a change in the equilibrium chain are
+\[
+ \mu_\beta([i])=\frac{\alpha_i E_i}{\sum_j\alpha_j E_j},\qquad
+ \mu_\beta\{x_0\ne x_1\}=\frac{1}{\sum_j\alpha_j E_j}.
+\]
+\end{lemma}
+\begin{proof}
+Sample a stationary sequence of run types with transition matrix \(P\), drawing each length independently conditional on the types with law \(L_i\) in type \(i\). Concatenate runs and stationarize at a site: weight the run containing the origin by its length and choose the origin uniformly within it. The finite means in \eqref{eq:renewal} give the displayed formulae. We verify the variational principle to identify the resulting law.
+
+Take an ergodic invariant law with positive mass on starts and induce on a start. Let \(I,N,J\) denote the current type, run length and next type under the induced law. Its return time is \(N\), of finite mean by Kac's formula. The induced dynamics records successive runs. Its entropy per run is at most the conditional entropy of \((N,J)\) given \(I\): the past transitions and the initial type determine the current type, and an initial type costs at most \(\log q\) in a block entropy. These entropies are finite since a positive integer-valued variable of finite mean has finite entropy, by comparison with a geometric law. The relative entropy inequality bounds entropy per run by
+\[
+ \mathbb E[-\log(L_I(N)P_{IJ})]
+ =p\mathbb E N+\beta\,\mathbb E[u_I(N)+\one_{\{J\ne s(I)\}}].
+\]
+The terms \(\log v_I-\log v_J\) cancel by stationarity. The run cost here is the sum of \eqref{eq:energy} up to the next start, excluding that start. Abramov's entropy formula \cite{ab} divides entropy per run by \(\mathbb E N\), and the same division converts expected run cost to energy per site. This gives \(h-\beta\int H\le p\). The stationary renewal law attains equality by its conditional law of lengths and transitions. Constant configurations have free energy zero, strictly below \(p\). Ergodic decomposition gives the bound for all invariant laws. Uniqueness of equilibrium now identifies the site-stationary law above.
+\end{proof}
+
+\section{Uniform estimates throughout cooling}
+
+Fix \(2^k\le\beta<2^{k+1}\). The \(N_i=N_i(k)\) occurrences of \(i\) up to time \(k\) are the runs on the expensive side of its cutoff. The estimate below covers \(N_i=0\). Write \(S_0(p)=\sum_{j\ge1}e^{-pj}=1/(e^p-1)\) and \(S_1(p)=\sum_{j\ge1}je^{-pj}\).
+
+\begin{lemma}\label{l:cut}
+Uniformly over \(i,k\), the word, and \(0<p\le\log q\),
+\begin{align*}
+ e^{pN_i}F_i(p)&=S_0(p)+O_q(1),\\
+ \sum_{n\ge1}(n-N_i)e^{-p(n-N_i)-\beta u_i(n)}&=S_1(p)+O_q(1).
+\end{align*}
+In particular \(E_i=N_i+p^{-1}+O_q(1)\) when the root tends to zero.
+\end{lemma}
+\begin{proof}
+For \(j\ge1\), the occurrence time \(t_i(N_i+j)\ge k+j\). Its Boltzmann factor differs from one by at most \(\beta u_i(N_i+j)\le2^{1-j}\). On the other side, \(t_i(N_i-d)\le k-d\) whenever \(0\le d<N_i\), giving Boltzmann factor at most \(\exp(-2^d)\). After the common exponential has been factored out, the total errors in both sums are bounded by
+\[
+ \sum_{j\ge1}(1+j)2^{1-j}+
+ \sum_{d\ge0}(1+d)q^d e^{-2^d}<\infty .
+\]
+For the mean, divide the second estimate by the first. As \(p\downarrow0\), \(S_0\asymp p^{-1}\), \(S_1\asymp p^{-2}\), and \(S_1/S_0=1/(1-e^{-p})=p^{-1}+O(1)\). The bounded errors change this ratio by \(O_q(1)\).
+\end{proof}
+
+First keep only the successor edges in \(B\). Its root \(p_0\) satisfies \(\prod_i F_i(p_0)=1\). Since \(F_i(p)\le S_0(p)\), this root is at most \(\log 2\). At each fixed \(0<p\le\log 2\), Lemma~\ref{l:cut} bounds the product by \(e^{-pk}(S_0(p)+C_q)^q\). Thus \(p_0\to0\) uniformly. Multiplying the estimates at \(p_0\), using \(\sum_iN_i=k\), and taking logarithms gives
+\[
+ \frac{k p_0}{q}+\log p_0=O_q(p_0).
+\]
+The left side, as a function of \(p_0\), has derivative at least \(k/q\) and vanishes at \(w=(q/k)W(k/q)\). Consequently \(|p_0-w|\le C_q p_0/k\). In particular \(p_0\sim q\log k/k\).
+
+Restore all the full-shift transitions. At \(p_0\), \(F_i\le S_0(p_0)\le k\) for large \(k\), and the product condition gives \(F_i\ge k^{-(q-1)}\). Choose \(v^0>0\) with \(F_i(p_0)v^0_{s(i)}=v^0_i\). Along at most \(q-1\) successor edges the ratios of its coordinates are bounded by a fixed power of \(k\). Thus each row sum of \(\operatorname{diag}(v^0)^{-1}B(p_0)\operatorname{diag}(v^0)\) lies between one and \(1+C_q e^{-\beta}k^{C_q}\). The spectral radius lies between the same bounds. Since \(B(p_0+a)\le e^{-a}B(p_0)\) entrywise, the full root satisfies
+\begin{equation}\label{eq:rootshift}
+ 0\le p-p_0\le C_q e^{-\beta}k^{C_q}.
+\end{equation}
+All exponents and constants in these estimates depend only on \(q\). This proves \eqref{eq:pressure}.
+
+At the full root the lower bound \(F_i(p)\ge e^{-pN_i-1}S_0(p)\) follows from the tail \(j\ge1\), and \(F_i(p)\le S_0(p)\). Equation~\eqref{eq:rootshift} puts every \(F_i(p)\) between \(k^{-C_q}\) and \(k^{C_q}\) for large \(k\). The inequalities \(v_i\ge F_i(p)v_{s(i)}\) bound every ratio \(v_j/v_i\) by a fixed power of \(k\). From \eqref{eq:renewal}, each row of \(P\) has total probability at most \(\eta=C_q e^{-\beta}k^{C_q}\) off the successor edge. Stationarity gives \(|\alpha_{s(i)}-\alpha_i|\le2\eta\) and hence \(\alpha_i=1/q+O_q(\eta)\).
+
+Combining these bounds with Lemmas~\ref{l:induce} and \ref{l:cut} gives
+\[
+ \sum_j\alpha_j E_j=(k+q/p)/q+O_q(1+\eta k),\qquad
+ \alpha_i E_i=(N_i+1/p)/q+O_q(1+\eta k).
+\]
+Since \(\eta k\to0\), Lemma~\ref{l:induce} gives \eqref{eq:weights} and \eqref{eq:walls}. The difference between site probabilities and \(N_i/k\) is \(O_q(1/\log k)\). A window of length \(m\) contains a change with probability at most \((m-1)\mu_\beta\{x_0\ne x_1\}\). Thus convergence of the weights along a subsequence gives convergence on every cylinder to the stated mixture. Conversely \(\beta=2^k\) samples every prefix. This proves Theorem~\ref{t:track}.
+
+\section{Constructing the phase proportions}
+
+\begin{lemma}\label{l:schedule}
+Let \(a_j\in\D\) be rational vectors, \(j\ge1\). Uniformly from this sequence one can construct a word in which each letter recurs infinitely often, with endpoints \(T_j\) at which \(N(T_j)/T_j-a_j\to0\). If \(\|a_j-a_{j-1}\|_\infty\to0\), the word's prefix frequencies have exactly the same accumulation set as \((a_j)\).
+\end{lemma}
+\begin{proof}
+Put \(T_0=1\), \(T_j=(j+1)T_{j-1}\), and let \(u\) be the uniform vector. At time one request \(b_1=u\). At each subsequent time \(T_{j-1}<t\le T_j\) request \(b_t=(1-1/(j+1))a_j+u/(j+1)\). To round these requests, define the deficit after time \(t\) as \(D(t)=\sum_{\ell\le t}b_\ell-N(t)\). At the next step choose a coordinate maximizing \(D_i(t)+b_{t+1,i}\), breaking ties in index order. Before subtracting one from the chosen coordinate these quantities sum to one. The maximum is at least \(1/q\). By induction every updated deficit exceeds \(-1\), and their zero sum bounds each above by \(q-1\). Thus the counts track the cumulative requests with coordinate error at most \(q\).
+
+The uniform contribution at each block forces every count to infinity. At \(T_j\) the old history has weight \(1/(j+1)\) and the current request differs from \(a_j\) by at most \(1/(j+1)\). This proves the endpoint estimate. Inside block \(j\) the averaged requests are convex combinations of the average at \(T_{j-1}\) and the current request. If neighboring targets approach each other, every such average lies within \(o(1)\) of \(a_j\). Rounding changes the average by at most \(q/t\), completing the proof.
+\end{proof}
+
+For a continuum \(K\), choose a base point in \(K\). For every \(\epsilon>0\), all points of \(K\) can be joined to the base by finite \(\epsilon\)-chains in \(K\). Indeed the equivalence classes under chain reachability are relatively open, as are their complements. At level \(j\) tour a finite \(1/j\)-net in \(K\) by such chains starting and ending at the base. Concatenate the tours and approximate their entries by rational simplex points to precision \(1/j\) at that level. The resulting sequence has jumps tending to zero and accumulation set exactly \(K\). Lemma~\ref{l:schedule} and Theorem~\ref{t:track} prove realization.
+
+For necessity, \(\beta\mapsto\mu_\beta\) is continuous. Along a convergent sequence of positive inverse temperatures, upper semicontinuity of entropy on the finite full shift makes every subsequential limit an equilibrium state at the limiting parameter, and that state is unique. The Gibbs limit set is the intersection of the nested compact connected closures of the tails of this curve. It is a continuum. Taking one-site probabilities in \(\mix(\D)\) inverts \(\mix\) continuously, proving the converse of Theorem~\ref{t:realize}.
+
+For a concrete computable example take \(q=3\) and the curve
+\[
+ a_j(\theta)=\frac13+\frac16\cos(\theta+2\pi j/3),
+ \qquad j=0,1,2,\quad 0\le\theta\le2\pi .
+\]
+The coordinates sum to one, each is at least \(1/6\), and the squared Euclidean distance to the uniform vector is \(1/24\). The curve is a circle in the plane of the simplex. Increasingly fine rational simplex approximations to successive tours give a computable word in Lemma~\ref{l:schedule}. Every Gibbs limit assigns positive mass to all three constant configurations, while their uniform mixture and all three pure states are absent from the Gibbs limit set.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (O) at (0,0);
+\coordinate (A) at (90:2.45);
+\coordinate (B) at (210:2.45);
+\coordinate (C) at (330:2.45);
+\draw[thin] (A)--(B)--(C)--cycle;
+\draw[line width=1.2pt] (O) circle[radius=0.6125];
+\draw[thin] (-0.06,-0.06)--(0.06,0.06) (-0.06,0.06)--(0.06,-0.06);
+\node[above] at (A) {\(\delta_{0^{\Z}}\)};
+\node[below left] at (B) {\(\delta_{1^{\Z}}\)};
+\node[below right] at (C) {\(\delta_{2^{\Z}}\)};
+\end{tikzpicture}
+\caption{The full triangle minimizes energy. The heavy circle is exactly the set of Gibbs limits for the specified word. Its center marks the equal mixture.}
+\label{fig:circle}
+\end{figure}
+\FloatBarrier
+
+\section{Effective realization and the decision problem}
+
+Call an energy computable if it admits a computable sequence of rational cylinder functions approximating it uniformly to errors \(2^{-n}\). A vector is limit-computable if it is the limit of a computable sequence of rational vectors, with no prescribed convergence rate. We use the compact-set convention of Gayral, Sablik and Taati \cite[Theorem 5]{gst}. In the rationally presented simplex, a compact set \(K\) is \(\Pi^0_2\)-computable when the relation \(\operatorname{dist}_\infty(a,K)\le r\), for rational \(a\) and positive rational \(r\), has a uniform \(\forall n\exists t\) definition with a decidable matrix. Their characterization says that the nonempty connected sets of this class are exactly the accumulation sets of computable rational sequences with successive distances tending to zero.
+
+\begin{theorem}\label{t:eff}
+Among computable Lipschitz energies on the full \(q\)-shift whose Gibbs limits lie in \(\mix(\D)\), the attainable weight sets are exactly the nonempty connected \(\Pi^0_2\)-computable compact subsets of \(\D\). The attainable single limits are exactly the mixtures with limit-computable weights. On the promise of a computable Lipschitz energy, nonconvergence is a \(\Sigma^0_3\)-complete decision problem. Hardness holds on a uniformly computable binary family of the form \eqref{eq:energy} with a common Lipschitz bound.
+\end{theorem}
+\begin{proof}
+A computable word gives a computable energy uniformly. For precision \(2^{-m}\), inspect the first \(m\) letters of the word and the spin window \([-m,m]\), \(m\ge1\). Use the exact cost of each occurrence seen by time \(m\) and cost zero for all other lengths. Any discarded cost is at most \(2^{-(m+1)}\). The compact-set characterization, Lemma~\ref{l:schedule} and Theorem~\ref{t:track} give sufficiency. Applied to a convergent computable rational sequence, the same construction proves sufficiency for singletons.
+
+For the upper bounds we compute \(\mu_\beta([w])\) uniformly for a cylinder \([w]\) and rational \(\beta>0\). Pressure on the finite full shift is \(1\)-Lipschitz in the uniform norm, and the pressure of a cylinder potential is the logarithm of the Perron root of its finite block transfer matrix. Hence the pressure of a computable potential is computable. For \(G(t)=P(-\beta H+t\one_{[w]})\), left and right difference quotients at zero bound \(\mu_\beta([w])\) from below and above. Their limits coincide. Indeed any limits of equilibrium states for perturbations \(t\to0\) maximize at zero by entropy upper semicontinuity and continuity of pressure. Uniqueness identifies those limits, and the variational inequalities force both slopes to converge to the same cylinder probability. For \(t=2^{-j}\), compute the slopes on \([-t,0]\) and \([0,t]\) with error at most \(2^{-j}\) and increase \(j\) until their enclosing interval has the requested width. This terminates on the stated promise.
+
+Write \(m(\beta)=(\mu_\beta([i]))_i\). If its accumulation set is \(K\), then for rational \(a,r\) as above,
+\[
+ \operatorname{dist}_\infty(a,K)\le r
+ \quad\Longleftrightarrow\quad
+ \forall N\ge1\ \exists\beta\in\mathbb Q,\ \beta>N:
+               \|m(\beta)-a\|_\infty<r+1/N .
+\]
+This follows from continuity and compactness. The strict inequality is semidecidable, giving the \(\Pi^0_2\) description. If the Gibbs limit exists, computable approximations to \(m(n)\) of error \(1/n\) exhibit its vector as limit-computable.
+
+Failure of convergence is witnessed by a cylinder \([w]\) and integer \(m\ge1\) such that for every \(N\) there are rational \(\beta,\gamma>N\) with
+\(\lvert\mu_\beta([w])-\mu_\gamma([w])\rvert>2^{-m}\). Distinct subsequential limits differ on a cylinder, and a convergent path is Cauchy there. Rational temperatures suffice by continuity. This gives a \(\Sigma^0_3\) predicate on valid input indices.
+
+For hardness take any predicate \(e\in S\iff \exists a\,\forall b\,\exists c\,R(e,a,b,c)\) with \(R\) decidable and nonnegative integer variables. At stage \(s\) and for \(a\le s\), compute the largest \(\ell\le s\) for which each \(b<\ell\) has a witness \(c\le s\). Denote it by \(h_{a,s}\), taking zero before the first stage for \(a\). This nondecreasing sequence is unbounded precisely when \(a\) satisfies the inner condition. Output two successive binary probability targets at each stage. The first is zero. The second is the maximum of \(2^{-a-1}\) over the \(a\le s\) for which \(h_{a,s}\) has increased, using zero for an empty maximum. A binary target specifies the probability of symbol one. If no \(a\) witnesses \(e\in S\), all increases with \(a\) below any fixed bound eventually cease and the targets tend to zero. If \(a\) is a witness, values at least \(2^{-a-1}\) occur infinitely often amid the zero targets. Lemma~\ref{l:schedule} tracks all targets at its endpoints even when successive targets make large jumps. In the first case the full prefix frequencies converge to zero for symbol one, and in the second case endpoint subsequences force divergence. Theorem~\ref{t:track} transfers both alternatives to Gibbs states. The construction is uniform in \(e\) and always supplies a valid energy, proving completeness.
+\end{proof}
+
+\section*{Acknowledgment}
+Zirun Nie asked for an independently substantial problem and for the decisive estimates to be checked before release. Astra, the GPT-6-family assistant in OpenAI Codex, selected the realization problem, developed the run-energy construction and proofs, compared prior results, wrote the finite checks and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ab} L. M. Abramov, The entropy of a derived automorphism, \emph{Dokl. Akad. Nauk SSSR} 128 (1959), 647--650.
+\bibitem{bgt} R. Bissacot, E. Garibaldi and P. Thieullen, \href{https://doi.org/10.1017/etds.2016.57}{Zero-temperature phase diagram for double-well type potentials in the summable variation class}, \emph{Ergodic Theory Dynam. Systems} 38 (2018), 863--885.
+\bibitem{cgu} J.-R. Chazottes, J.-M. Gambaudo and E. Ugalde, \href{https://arxiv.org/abs/0903.1212}{Zero-temperature limit of one-dimensional Gibbs states via renormalization: the case of locally constant potentials}, \emph{Ergodic Theory Dynam. Systems} 31 (2011), 1109--1161.
+\bibitem{ch} J.-R. Chazottes and M. Hochman, \href{https://doi.org/10.1007/s00220-010-0997-8}{On the zero-temperature limit of Gibbs states}, \emph{Comm. Math. Phys.} 297 (2010), 265--281.
+\bibitem{cr} D. Coronel and J. Rivera-Letelier, \href{https://doi.org/10.1007/s10955-015-1288-8}{Sensitive dependence of Gibbs measures at low temperatures}, \emph{J. Stat. Phys.} 160 (2015), 1658--1683.
+\bibitem{gst} L. Gayral, M. Sablik and S. Taati, \href{https://doi.org/10.1088/1361-6544/addbb8}{Characterisation of the set of ground states of uniformly chaotic finite-range lattice models}, \emph{Nonlinearity} 38 (2025), 075011.
+\end{thebibliography}
+\end{document}
