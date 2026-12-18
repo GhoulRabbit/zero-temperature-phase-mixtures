@@ -1,16 +1,12 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{tikz}
 \usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Acc}{\operatorname{Acc}}
@@ -19,13 +15,19 @@
 \newcommand{\D}{\Delta_{q-1}}
 \newcommand{\mix}{\mathcal M}
 \hypersetup{pdftitle={Prescribing zero-temperature phase mixtures in one-dimensional spin chains},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Prescribing zero-temperature phase mixtures in one-dimensional spin chains\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-9 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Prescribing zero-temperature phase\\ mixtures in one-dimensional spin chains\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 9 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 For every nonempty compact connected subset of the probability simplex on \(q\) symbols, we construct a Lipschitz potential on the one-dimensional full \(q\)-shift whose zero-temperature Gibbs limits consist exactly of the corresponding mixtures of the constant configurations. All these models have the same energy-minimizing measures. A word on \(q\) symbols specifies the run energies. At inverse temperature \(\beta\), the phase weights track its first \(\lfloor\log_2\beta\rfloor\) letter frequencies, with a uniform correction determined by the pressure. For computable potentials, the attainable limit sets on this simplex are precisely the nonempty connected \(\Pi^0_2\)-computable compact sets. Deciding nonconvergence is \(\Sigma^0_3\)-complete already for binary spins with a fixed Lipschitz bound.
 

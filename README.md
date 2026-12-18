@@ -24,7 +24,7 @@ Gayral, Sablik and Taati posed and classified the decision problem of chaoticity
 
 The finite checks compare exact energy and occupation counts on 9,761 labeled periodic spin configurations and 90 numerical observables from independent block-transfer and renewal calculations. They also test 1,566 parameter combinations in the cutoff estimates and 1,800 exact rounding steps. The general theorems are proved in the paper. Independent review and Lean formalization are pending. Run `python verify.py` with Python 3 and NumPy. [Verification code](verify.py) · [Recorded output](verification.txt).
 
-PDF SHA-256 `21f0aaaed2ef16a6275eba55cfbb696c9cbee5247cb48b4cf57ad2d6ddcb99b3`.
+PDF SHA-256 `d514b4f540fc601c39616a1c8a9fd37f1740128cbb582f76d3139ff25a29f2c5`.
 
 ## Citation
 
